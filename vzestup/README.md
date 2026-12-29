@@ -20,8 +20,8 @@ na Google Disku přihlášeného uživatele (oprávnění `drive.file`).
 ## `data/letak.json`
 
 `aktualizovano` (datum), `zdroje` (adresy) a `polozky`: `n` název, `cena`, `puv` původní cena, `j` jednotka,
-`g` gramy v balení a `p` bílkoviny na 100 g (jen u bílkovinných potravin), `od`, `do` platnost,
-`karta` jen s Lidl Plus, `pozn` poznámka, `k` klíč suroviny z `js/food.js` (např. `kure`, `mlete`, `ryba`, `tvaroh`, `paprika`),
+`g` gramy v balení (u masa a mléčných, kvůli ceně za kilo), `od`, `do` platnost,
+`karta` cena platí s Lidl Plus, `pozn` poznámka, `k` klíč suroviny z `js/food.js` (např. `kure`, `mlete`, `ryba`, `tvaroh`, `eidam`),
 podle kterého se akce ukáže v seznamu a promítne do jídelníčku.
 
 Po změně kódu zvyš verzi `C` v `sw.js`.

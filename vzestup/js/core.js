@@ -133,7 +133,7 @@ function tdee(){
  if(h.length>=7)return{v:avg(h.map(o=>o.kcalActive+o.kcalBasal)),src:'z Apple Health',n:h.length};
  return{v:(10*w+6.25*s.heightCm-5*s.age+(s.sex==='f'?-161:5))*s.act,src:'odhad ze vzorce'};
 }
-function targets(){const s=S.settings,t=tdee(),w=curW(),k=Math.round(t.v*(1-s.deficit)/10)*10,p=Math.round(w*s.protKg/5)*5,f=Math.round(w*.8/5)*5;return{kcal:k,protein:p,fat:f,carbs:Math.max(0,Math.round((k-p*4-f*9)/4/5)*5),tdee:t,rate:t.v*s.deficit*7/7700}}
+function targets(){const s=S.settings,t=tdee(),w=curW(),k=Math.round(t.v*(1-s.deficit)/10)*10,pk=s.deficit>=.15?2.2:s.deficit>=.05?2:1.8,p=Math.round(w*pk/5)*5,f=Math.round(w*.8/5)*5;return{kcal:k,protein:p,pk,fat:f,carbs:Math.max(0,Math.round((k-p*4-f*9)/4/5)*5),tdee:t,rate:t.v*s.deficit*7/7700}}
 function goalEta(){const w=curW(),b=curBf()/100,g=S.settings.goalBf/100,lose=w-w*(1-b)/(1-g),r=targets().rate;return{lose,weeks:lose<=0?0:r>0?lose/r:null}}
 const e1=(kg,r)=>kg>0&&r>0?(r===1?kg:kg*(1+Math.min(r,15)/30)):0;
 const exHist=n=>S.workouts.filter(w=>w.ex?.some(e=>e.n===n&&e.sets?.length)).map(w=>({d:w.date,x:dix(w.date),id:w.id,tpl:w.t,sets:w.ex.find(e=>e.n===n).sets})).reverse().map(h=>({...h,y:Math.max(...h.sets.map(s=>e1(s.kg,s.r)))}));

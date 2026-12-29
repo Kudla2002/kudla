@@ -40,9 +40,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .fd.drag{cursor:grabbing;transition-duration:.12s;transform:scale(1.025)}
 .fd>i{position:absolute;inset:0;transform-origin:0 50%;transform:translateX(calc(-100% + var(--p)*100%));border-radius:24px;background:linear-gradient(90deg,#1d6f73,#2f9a94);box-shadow:inset 0 1px 0 #ffffff30;transition:transform .75s var(--spring)}
 .fd.drag>i{transition-duration:.06s}.fd>i::after{content:"";position:absolute;right:7px;top:24%;bottom:24%;width:4px;border-radius:2px;background:#ffffff59}
-.fd.full>i{background:linear-gradient(90deg,#ff9b62,#ffc98a)}.fd>span,.fd>b{position:relative;pointer-events:none;transition:color .3s}
+.fd.hit>i{background:linear-gradient(90deg,#ff9b62,#ffc98a)}.fd>span,.fd>b{position:relative;pointer-events:none;transition:color .3s}
 .fd>span{font-size:14px;line-height:1.2;font-weight:600}.fd>span small{display:block;font-weight:500;font-size:13px;opacity:.85}.fd>b{font:900 22px/1 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-.fd.full>span,.fd.full>b{text-shadow:none;color:#2a0f05}
+.fd>u{position:absolute;top:10px;bottom:10px;width:2px;margin-left:-1px;border-radius:1px;background:#ffffff4d;pointer-events:none}.fd.hit>u{background:#2a0f0540}.fd.hit>span,.fd.hit>b{text-shadow:none;color:#2a0f05}
 .mix{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:760px){.mix{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .mix .fd,.latch{min-height:84px;flex-direction:column;align-items:flex-start;justify-content:space-between}
 .latch{width:100%;display:flex;text-align:left;border-radius:24px;padding:11px 16px;background:#052127;box-shadow:inset 0 2px 8px #0008;font-weight:600;font-size:14px;transition:transform .6s var(--spring),background .4s}
@@ -108,7 +108,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .bar{height:12px;border-radius:6px;background:#052127;overflow:hidden}.bar i{display:block;height:100%;width:calc(var(--p)*100%);border-radius:6px;background:linear-gradient(90deg,#ff8059,#ffc98a);transition:width .8s var(--spring)}
 .pb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px}.pb .bar{grid-column:1/-1;height:9px}.pb b{font-weight:600}
 /* mobilita */
-.fg{background:#0a3a41;border-radius:22px;overflow:hidden;aspect-ratio:300/276}.fg svg{width:100%;height:100%;display:block}
+.fg{background:#0a3a41;border-radius:22px;overflow:hidden;aspect-ratio:300/276}.fg canvas{width:100%;height:100%;display:block}#hfig{aspect-ratio:1;width:100%;max-width:340px;margin-left:auto}#pf{width:min(100%,calc(40svh*1.03));aspect-ratio:312/304;margin:0 auto}
 svg .flr{stroke:var(--prop);stroke-width:3}svg .bd{stroke:var(--fig);stroke-linecap:round;stroke-linejoin:round}svg .hf,svg .hn{fill:var(--fig)}svg .far{opacity:.36}svg .ey{fill:var(--bg0,#0a3a41)}svg .pr{fill:var(--prop)}svg .pw{fill:var(--wall)}svg .pl,svg .pb0{stroke:var(--prop);stroke-width:5;fill:none;stroke-linecap:round}svg .pp{stroke:var(--fig);stroke-width:2;stroke-dasharray:4 6;opacity:.5}svg .st0{stroke:var(--hot);stroke-width:3;stroke-dasharray:5 4}svg .tg{fill:var(--hot);opacity:.65;transform-box:fill-box;transform-origin:center;animation:pl 1.6s ease-in-out infinite}svg .ar{stroke:var(--hot);stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}@keyframes pl{50%{transform:scale(1.35);opacity:.3}}
 .rut{display:grid;grid-template-columns:96px minmax(0,1fr) 54px;gap:14px;align-items:center;text-align:left;width:100%;padding:12px;transition:transform .5s var(--spring)}.rut:active{transform:scale(.97)}.rut .fg{border-radius:18px;aspect-ratio:1}.play{width:54px;height:54px;border-radius:27px;background:linear-gradient(180deg,#ffc98a,#ff9b62);color:#2a0f05;display:grid;place-items:center}.play svg{fill:currentColor;stroke:none}
 .lib{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr))}.lib button{text-align:left;font-weight:600;font-size:14px;line-height:1.25;display:grid;gap:8px;align-content:start}
@@ -128,3 +128,16 @@ textarea,.inp{width:100%;background:#052127;border:0;border-radius:20px;padding:
 details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}ol.g{padding-left:22px;margin:6px 0;display:grid;gap:8px;font-size:15px}code{background:#052127;border-radius:7px;padding:1px 6px;font-size:14px;overflow-wrap:anywhere}
 #toast{position:fixed;z-index:60;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px) scale(.9);opacity:0;pointer-events:none;background:var(--ink);color:#07262b;font-weight:600;font-size:15px;line-height:1.35;border-radius:22px;padding:12px 18px;width:max-content;max-width:min(460px,calc(100% - 32px));transition:transform .6s var(--spring),opacity .25s;display:flex;gap:14px;align-items:center;box-shadow:0 16px 40px #0009}#toast.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}body:has(.full) #toast{bottom:auto;top:calc(76px + env(safe-area-inset-top,0px))}#toast button{color:#a33a17;font-weight:600;min-height:32px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.sg em{color:var(--ink);background:none}}
+
+/* jídelníček */
+.tagl{font-size:13px;font-weight:600;color:var(--sun);letter-spacing:.01em}.din h2{font-size:28px}
+.ing{list-style:none;margin:0;padding:0}.ing li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #ffffff14}.ing li:first-child{border:0}.ing b{font-weight:600}.ing span{font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:10px}.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}.steps li::before{content:counter(s);width:34px;height:34px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(180deg,#ffc98a,#ff9b62);color:#2a0f05;font:800 16px "Red Hat Display",sans-serif}
+/* jemnější povrchy a nástup obsahu */
+.card{border:1px solid #ffffff0f;background:linear-gradient(165deg,#15494f,#0c363c 70%)}.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 70% at 0 0,#ffffff12,#0000 60%);pointer-events:none}.card>*{position:relative}
+.sec>header h2,.rowb>h2{position:relative}
+.enter .sheetup>.wrap>*{animation:rise .7s var(--out) both}.enter .sheetup>.wrap>:nth-child(2){animation-delay:.06s}.enter .sheetup>.wrap>:nth-child(3){animation-delay:.12s}.enter .sheetup>.wrap>:nth-child(4){animation-delay:.18s}.enter .sheetup>.wrap>:nth-child(n+5){animation-delay:.24s}@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.fd,.latch,.rlw,.sg,.seg{border:1px solid #ffffff0a}.btn.pri:hover{filter:brightness(1.06)}.btn:hover,.chip:hover,.ico:hover{background-color:var(--c3)}.btn.pri:hover{background:linear-gradient(180deg,#ffd3a0,#ffa56c)}
+.fld.mo .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}@media(min-width:820px){.fld.mo .in{grid-template-columns:minmax(0,1fr) 340px}}
+.lib .fg,.rut .fg{background:radial-gradient(90% 80% at 50% 30%,#15555b,#0a3a41)}
+@media(min-width:900px){.hero{height:min(600px,70svh)}.sec{margin-top:44px}.lib{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}
