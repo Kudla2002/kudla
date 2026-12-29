@@ -15,3 +15,9 @@ Jedna appka nad mými appkami: **Úkoly** (vlastní), **Pipeline**, **Škola**, 
 
 Google přihlášení používá klienta Školy – v Google Cloud Console musí mít v „Authorized redirect URIs“
 adresu `https://kudla2002.github.io/kudla/`.
+
+## Vzestup
+
+Samostatná appka ve složce [`vzestup/`](vzestup/): trénink, strava, nákup v Lidlu, mobilita a deník.
+**Appka:** https://kudla2002.github.io/kudla/vzestup/ (podrobnosti ve [`vzestup/README.md`](vzestup/README.md)).
+Přihlášení ke Googlu má společné s Kudlife; po návratu od Googlu ji Kudlife pošle zpět (`kudlife.next`).

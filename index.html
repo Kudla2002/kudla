@@ -864,7 +864,11 @@ window.addEventListener('popstate', () => showApp(location.hash.slice(1) || 'tod
    START
    ===================================================================== */
 (function boot() {
+  const fromGoogle = /[#&](?:access_token|error)=/.test(location.hash);
   const err = G.handleRedirect();
+  // přihlášení spustila appka Vzestup (/kudla/vzestup/, stejný klient i token) → vrátit se do ní
+  const nx = ls.get('next', null); ls.del('next');
+  if (fromGoogle && nx && Date.now() - nx.t < 10 * 60000 && /^\/kudla\/vzestup\//.test(nx.url)) { location.replace(nx.url); return; }
   if (window.top === window) ss.del('kudlife.ret');
   showApp((location.hash.slice(1) || ls.get('app', 'todo')));
   mobileList = false;

@@ -1,0 +1,26 @@
+{
+ "aktualizovano":"2026-12-29",
+ "zdroje":["https://nakreckuj.cz/slevy/lidl/","https://app.nesnezeno.eco/cz/cze/letaky/lidl"],
+ "polozky":[
+  {"n":"Kuřecí prsní a stehenní řízky mix","cena":109.9,"j":"1 kg","g":1000,"p":21,"od":"2026-12-28","do":"2026-12-31","k":"kure"},
+  {"n":"Vepřová krkovice bez kosti","cena":74.9,"j":"1 kg","g":1000,"p":17,"od":"2026-12-28","do":"2026-12-31","pozn":"Levná, ale tučná. Do cutu jen občas."},
+  {"n":"Irský Rump steak","cena":159.9,"puv":199.9,"j":"250 g","g":250,"p":22,"od":"2026-12-28","do":"2026-12-31"},
+  {"n":"Hovězí tatarák","cena":89.9,"j":"300 g","g":300,"p":20,"od":"2026-12-28","do":"2026-12-31"},
+  {"n":"PIKOK Česká šunka od kosti","cena":18.9,"puv":31.9,"j":"100 g","g":100,"p":19,"od":"2026-12-28","do":"2026-12-31"},
+  {"n":"PILOS Eidam plátky","cena":12.9,"puv":19.9,"j":"100 g","g":100,"p":27,"od":"2026-12-28","do":"2026-12-31","k":"eidam"},
+  {"n":"PILOS Polotučný tvaroh","cena":9.9,"puv":19.9,"j":"250 g","g":250,"p":12,"od":"2027-01-04","do":"2027-01-10","k":"tvaroh"},
+  {"n":"ITALAT Mozzarella","cena":14.9,"puv":35.9,"j":"200 g","g":200,"p":18,"od":"2027-01-04","do":"2027-01-10"},
+  {"n":"Mléko 1 l","cena":9.9,"j":"1 l","g":1000,"p":3.3,"od":"2027-01-04","do":"2027-01-10"},
+  {"n":"Paprika červená špičatá","cena":39.9,"puv":69.9,"j":"500 g","od":"2026-12-28","do":"2026-12-31","k":"paprika"},
+  {"n":"Cherry rajčata mix","cena":39.9,"j":"500 g","od":"2026-12-28","do":"2026-12-31","k":"rajcata"},
+  {"n":"Okurka salátová","cena":17.9,"puv":29.9,"j":"kus","od":"2027-01-04","do":"2027-01-10","k":"okurka"},
+  {"n":"Český česnek","cena":9.9,"puv":16.9,"j":"kus","od":"2026-12-28","do":"2026-12-31","k":"cesnek"},
+  {"n":"Avokádo","cena":19.9,"puv":34.9,"j":"kus","od":"2026-12-28","do":"2026-12-31"},
+  {"n":"Jahody","cena":39.9,"puv":79.9,"j":"250 g","od":"2026-12-28","do":"2026-12-31"},
+  {"n":"Limetka","cena":6.9,"puv":13.9,"j":"kus","od":"2026-12-28","do":"2026-12-31","karta":true},
+  {"n":"Rukola","cena":19.9,"puv":29.9,"j":"125 g","od":"2026-12-28","do":"2026-12-31"},
+  {"n":"Řepa červená vařená","cena":14.9,"puv":24.9,"j":"500 g","od":"2027-01-02","do":"2027-01-10"},
+  {"n":"Pomelo červené","cena":24.9,"puv":59.9,"j":"kus","od":"2027-01-04","do":"2027-01-10","karta":true},
+  {"n":"Bílé hrozny bezsemenné","cena":49.9,"puv":69.9,"j":"500 g","od":"2027-01-02","do":"2027-01-10"}
+ ]
+}
